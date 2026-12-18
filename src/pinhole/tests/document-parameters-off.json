@@ -1,0 +1,34 @@
+{
+  "entry": "pinhole",
+  "design": "plate.sc",
+  "params": {
+    "place": "face",
+    "select": [{
+      "type": "face",
+      "body": "Plate",
+      "index": 0,
+      "point": [10, 10, 8]
+    }],
+    "end_diameter": 6.2,
+    "end_depth": 0.82,
+    "bore_diameter": 4.8,
+    "depth": 8,
+    "use_document_parameters": false
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "body": "Plate",
+        "bore_diameter": 4.8,
+        "end_diameter": 6.2,
+        "end_depth": 0.82,
+        "depth": 8,
+        "folders": [{"name": "Pinhole", "parent": null}]
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {"volume_mm3": 3035.3993945078164}
+    }
+  }
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Pinhole</title>
+  <path d="M57.00 22.60L40.00 32.40L40.00 60.00L57.00 50.20Z" fill="#8e9faf"/>
+  <path d="M6.00 12.80L40.00 32.40L40.00 60.00L6.00 40.40Z" fill="#328bd3"/>
+  <path d="M23.00 3.00L57.00 22.60L40.00 32.40L6.00 12.80Z" fill="#e2e8ef"/>
+  <path d="M11.94 16.22L34.06 28.98L34.06 34.50L28.77 31.45L28.77 48.01L34.06 51.06L34.06 56.58L11.94 43.82L11.94 38.30L17.23 41.35L17.23 24.79L11.94 21.74Z" fill="#236ead"/>
+  <clipPath id="top"><path d="M23.00 3.00L57.00 22.60L40.00 32.40L6.00 12.80Z"/></clipPath>
+  <g clip-path="url(#top)">
+    <path d="M7.36 22.60A15.64 9.02 0 1 0 38.64 22.60A15.64 9.02 0 1 0 7.36 22.60Z" fill="#236ead"/>
+  </g>
+  <path d="M57.00 22.60L40.00 32.40L40.00 60.00L57.00 50.20Z" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M6.00 12.80L40.00 32.40L40.00 60.00L6.00 40.40Z" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M23.00 3.00L57.00 22.60L40.00 32.40L6.00 12.80Z" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M11.94 16.22L34.06 28.98L34.06 34.50L28.77 31.45L28.77 48.01L34.06 51.06L34.06 56.58L11.94 43.82L11.94 38.30L17.23 41.35L17.23 24.79L11.94 21.74Z" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <g clip-path="url(#top)">
+    <path d="M7.36 22.60A15.64 9.02 0 1 0 38.64 22.60A15.64 9.02 0 1 0 7.36 22.60Z" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+</svg>

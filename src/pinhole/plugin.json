@@ -1,0 +1,102 @@
+{
+  "id": "pinhole",
+  "name": "Pinhole",
+  "version": "0.4.0",
+  "description": "Cuts a pinhole: a wide seat, a narrower bore, and a matching seat at the inner end. The inner end may lie inside the body. The four sizes can be this design's parameters, or the millimetre numbers of this cut.",
+  "capabilities": ["commands@0.2", "dialog@0.1", "user-storage@0.1"],
+  "runtime": {
+    "module": "pinhole.wasm",
+    "commands": [
+      "solid.cylinder",
+      "inspect.classify_points",
+      "sketch.inspect",
+      "document.inspect",
+      "solid.hole",
+      "timeline.inspect",
+      "timeline.delete",
+      "timeline.group",
+      "parameters.add",
+      "parameters.change",
+      "parameters.list",
+      "expr.evaluate"
+    ],
+    "entries": [{
+      "name": "pinhole",
+      "effect": "edit",
+      "dialog_hook": true,
+      "input_schema": {
+        "type": "object",
+        "x-solidcraft-icon": "icons/pinhole.svg",
+        "x-solidcraft-field-order": "declared",
+        "x-solidcraft-submit-label": "Cut",
+        "required": ["select"],
+        "properties": {
+          "place": {
+            "type": "string",
+            "title": "Placement",
+            "description": "On a face, the pinhole starts where you click. On a sketch, each picked point gets one pinhole, perpendicular to that sketch. All Sketch Points places one pinhole at each site the Hole tool's All Sketch Points would drill that lies on the face the pinhole enters. Select stays active, and its pick stays, when this changes.",
+            "default": "sketch",
+            "oneOf": [
+              {"const": "face", "title": "Face"},
+              {"const": "sketch", "title": "Sketch"}
+            ]
+          },
+          "select": {
+            "type": "array",
+            "title": "Select",
+            "description": "On a face, click the face the pinhole starts on. On a sketch, pick one or more points from that sketch. With All Sketch Points on, a point or a curve of the sketch is enough, and every site on the entry face is cut. Changing Placement or All Sketch Points keeps this pick.",
+            "minItems": 1,
+            "x-solidcraft-selection": {"version": 1, "accept": ["face", "sketch_point", "sketch_curve"]}
+          },
+          "all_points": {
+            "type": "boolean",
+            "title": "All Sketch Points",
+            "description": "Place one pinhole at each site the Hole tool's All Sketch Points would drill that lies on the face the pinhole enters. A site that does not lie on that face is left out. The box is kept for the next time, from the last sketch placement.",
+            "default": false,
+            "x-solidcraft-visible-when": {"field": "place", "eq": "sketch"}
+          },
+          "use_document_parameters": {
+            "type": "boolean",
+            "title": "Use document parameters",
+            "description": "When on, the four sizes are the document parameters. If this design already has all four, the size fields show those values and cannot be edited, and this cut does not change them. If it does not, the size fields start from the last cut and this cut creates the parameters. When off, this cut stores the millimetre numbers and does not read, create, or change those parameters. Omitted means on.",
+            "default": true
+          },
+          "end_diameter": {
+            "type": "number",
+            "title": "End diameter",
+            "description": "Diameter of both end seats. Must be wider than the bore. With Use document parameters on, the cut stores pinhole_end_diameter. When all four parameters already exist, this shows that length and cannot be edited.",
+            "default": 6.2,
+            "exclusiveMinimum": 0,
+            "unit": "mm"
+          },
+          "end_depth": {
+            "type": "number",
+            "title": "End depth",
+            "description": "Depth of each end seat. The entry seat starts at the entry face. The inner seat ends at the depth. With Use document parameters on, the cut stores pinhole_end_depth. When all four parameters already exist, this shows that length and cannot be edited.",
+            "default": 0.82,
+            "exclusiveMinimum": 0,
+            "unit": "mm"
+          },
+          "bore_diameter": {
+            "type": "number",
+            "title": "Bore diameter",
+            "description": "Diameter of the middle cylinder. It must be narrower than the ends. With Use document parameters on, the cut stores pinhole_bore_diameter. When all four parameters already exist, this shows that length and cannot be edited.",
+            "default": 4.8,
+            "exclusiveMinimum": 0,
+            "unit": "mm"
+          },
+          "depth": {
+            "type": "number",
+            "title": "Depth",
+            "description": "Length of the pinhole from the entry face. The inner end may lie inside the body. Both end seats are cut from this length, and the bore is what remains. Every point uses this depth. With Use document parameters on, the cut stores pinhole_depth. When all four parameters already exist, this shows that length and cannot be edited.",
+            "default": 8,
+            "exclusiveMinimum": 0,
+            "unit": "mm"
+          }
+        }
+      },
+      "slots": [{"kind": "ribbon", "name": "Model"}]
+    }],
+    "limits": {"fuel": 1000000000, "memory_mib": 32, "deadline_ms": 5000}
+  }
+}

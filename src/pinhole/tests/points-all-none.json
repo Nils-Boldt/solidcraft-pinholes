@@ -1,0 +1,15 @@
+{
+  "entry": "pinhole",
+  "design": "outline.sc",
+  "params": {
+    "place": "sketch",
+    "all_points": true,
+    "select": [
+      {"type": "external_sketch_curve", "sketch": 2, "id": "l1"}
+    ]
+  },
+  "expect": {
+    "error": "command_failed",
+    "message": "no points or circle centres to drill at"
+  }
+}

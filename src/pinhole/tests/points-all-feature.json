@@ -1,0 +1,32 @@
+{
+  "entry": "pinhole",
+  "design": "points.sc",
+  "params": {
+    "place": "sketch",
+    "all_points": true,
+    "select": [
+      {"type": "feature", "id": 2}
+    ]
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "sketch": 2,
+        "points": ["p1", "p2"],
+        "bore_diameter": 4.8,
+        "end_diameter": 6.2,
+        "end_depth": 0.82,
+        "depth": 8,
+        "folders": [
+          {"name": "Pinholes", "parent": null},
+          {"name": "Pinhole", "parent": "Pinholes"},
+          {"name": "Pinhole 2", "parent": "Pinholes"}
+        ]
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {"volume_mm3": 2870.798789015633}
+    }
+  }
+}

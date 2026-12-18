@@ -1,0 +1,21 @@
+{
+  "entry": "pinhole",
+  "design": "plate.sc",
+  "params": {
+    "place": "face",
+    "select": [{
+      "type": "face",
+      "body": "Plate",
+      "index": 0,
+      "point": [10, 10, 8]
+    }],
+    "end_diameter": 6.2,
+    "end_depth": 0.82,
+    "bore_diameter": 4.8,
+    "depth": 1
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "shorter than the hole"
+  }
+}

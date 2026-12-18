@@ -1,0 +1,24 @@
+# OS junk
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*~
+*.tmp
+
+# Builds and dependencies
+target/
+/pinhole.zip
+node_modules/
+dist/
+build/
+
+# A SolidCraft application checkout does not belong in this plugin repo.
+/solidcraft/
+/upstream/

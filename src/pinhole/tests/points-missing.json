@@ -1,0 +1,11 @@
+{
+  "entry": "pinhole",
+  "design": "points.sc",
+  "params": {
+    "place": "sketch"
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "required"
+  }
+}

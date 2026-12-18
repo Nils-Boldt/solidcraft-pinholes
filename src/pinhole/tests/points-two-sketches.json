@@ -1,0 +1,15 @@
+{
+  "entry": "pinhole",
+  "design": "points.sc",
+  "params": {
+    "place": "sketch",
+    "select": [
+      {"type": "external_sketch_point", "sketch": 2, "id": "p1"},
+      {"type": "external_sketch_point", "sketch": 3, "id": "q1"}
+    ]
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "one sketch"
+  }
+}

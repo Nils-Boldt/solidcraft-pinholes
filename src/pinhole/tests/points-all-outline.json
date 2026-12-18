@@ -1,0 +1,28 @@
+{
+  "entry": "pinhole",
+  "design": "pins-outline.sc",
+  "params": {
+    "place": "sketch",
+    "all_points": true,
+    "select": [
+      {"type": "external_sketch_curve", "sketch": 2, "id": "l1"}
+    ]
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "sketch": 2,
+        "points": ["p5", "p6"],
+        "folders": [
+          {"name": "Pinholes", "parent": null},
+          {"name": "Pinhole", "parent": "Pinholes"},
+          {"name": "Pinhole 2", "parent": "Pinholes"}
+        ]
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {"volume_mm3": 2870.798789015633}
+    }
+  }
+}
